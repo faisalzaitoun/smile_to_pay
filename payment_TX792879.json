@@ -1,0 +1,15 @@
+{
+  "transaction": "TX792879",
+  "amount": 5.0,
+  "time": "19:00:39",
+  "items": [
+    {
+      "title": "Chocolate Donuts",
+      "description": "مغطاة بطبقة غنية من صوص الشوكولاتة الداكنة ومرشوشة بحبيبات ملونة",
+      "image": "/static/images/dount.png",
+      "price": "3.00",
+      "quantity": 1
+    }
+  ],
+  "timestamp": "2025-07-25T19:00:39.181529"
+}

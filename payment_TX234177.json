@@ -1,0 +1,15 @@
+{
+  "transaction": "TX234177",
+  "amount": 3.5,
+  "time": "18:51:34",
+  "items": [
+    {
+      "title": "Chocolate Chip Cookies",
+      "description": "مع رقائق الشوكولاتة الذائبة التي تضيف طعمًا غنياً ولذيذاً",
+      "image": "/static/images/cookies.png",
+      "price": "1.50",
+      "quantity": 1
+    }
+  ],
+  "timestamp": "2025-07-25T18:51:34.834721"
+}

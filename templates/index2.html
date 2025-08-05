@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سلة الطلب</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index2.css') }}">
+</head>
+
+<body>
+    <div class="navbar">
+        <nav>
+            <ul class="items">
+                <li class="item"><a href="{{ url_for('home') }}">الصفحة الرئيسية</a></li>
+                <li class="item"><a href="{{ url_for('products') }}">المنتجات</a></li>
+                <li class="item"><a href="{{ url_for('offers') }}">العروض</a></li>
+                <li class="item"><a href="{{ url_for('contact') }}">تواصل معنا</a></li>
+            </ul>
+        </nav>
+        <div class="shipping">
+            <a href="{{ url_for('index2') }}">
+                <img class="ship" src="{{ url_for('static', filename='images/shippingcard.png') }}" alt="Shipping">
+            </a>
+        </div>
+    </div>
+
+    <div class="cart">
+        <div id="cart-container"></div>
+
+        <div class="summary"></div>
+
+        <div class="address">
+            <h3>عنوان التسليم</h3>
+            <input type="text" placeholder="الاسم" />
+            <input type="text" placeholder="البريد" />
+            <input type="text" placeholder="رقم الهاتف" />
+            <input type="text" placeholder="مدينة" />
+            <input type="text" placeholder="الشارع" />
+            <textarea placeholder="ملاحظات"></textarea>
+            <select>
+                <option>اختر طريقة الدفع</option>
+                <option>الدفع عند الاستلام</option>
+                <option>Smile to pay</option>
+            </select>
+
+            <p>بالضغط على الطلب، فإنك توافق على <a href="#">الشروط والأحكام</a></p>
+            <button id="order-btn">إجراء الطلبية</button>
+
+            <video id="video" width="320" height="240" autoplay style="display:none;"></video>
+            <canvas id="canvas" width="320" height="240" style="display:none;"></canvas>
+
+            
+        </div>
+    </div>
+
+    <a href="{{ url_for('pay') }}">
+        <button style="padding: 10px 20px; font-size: 16px;">
+            Go to Payment Page
+        </button>
+    </a>
+
+    
+
+
+    
+<script>
+    window.onload = function () {
+        const cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+        const container = document.getElementById('cart-container');
+        const deliveryFee = 2.00;
+        const discount = 0.00;
+        if (cart.length === 0) {
+            container.innerHTML = "<p>No items in the cart.</p>";
+            updateSummary(0, deliveryFee, discount);
+            return;
+        }
+        container.innerHTML = cart.map((item, index) => `
+            <div class="item" data-index="${index}">
+                <img src="${item.image}" alt="${item.title}" width="100" />
+                <div class="item-details">
+                    <p>${item.description}</p>
+                    <small>${item.title}</small>
+                </div>
+                <div class="item-controls">
+                    <button onclick="updateQty(${index}, 1)">+</button>
+                    <span id="qty-${index}">${item.quantity}</span>
+                    <button onclick="updateQty(${index}, -1)">-</button>
+                </div>
+                <span>${(item.price * item.quantity).toFixed(2)} JD</span>
+            </div>
+        `).join('');
+        const subtotal = cart.reduce((sum, item) => sum + (parseFloat(item.price) * item.quantity), 0);
+        updateSummary(subtotal, deliveryFee, discount);
+    };
+
+    function updateQty(index, change) {
+        let cart = JSON.parse(localStorage.getItem('cartItems'));
+        if (cart[index].quantity === 1 && change === -1) {
+            cart.splice(index, 1);
+        } else {
+            cart[index].quantity += change;
+        }
+        localStorage.setItem('cartItems', JSON.stringify(cart));
+        location.reload();
+    }
+
+    function updateSummary(subtotal, delivery, discount) {
+        const total = subtotal + delivery - discount;
+        const summaryItems = document.querySelector('.summary');
+        summaryItems.innerHTML = `
+            <div class="summary-item"><span>Subtotal:</span><span>${subtotal.toFixed(2)} JD</span></div>
+            <div class="summary-item"><span>Delivery:</span><span>${delivery.toFixed(2)} JD</span></div>
+            <div class="summary-item"><span>Discount:</span><span>${discount.toFixed(2)} JD</span></div>
+            <div class="summary-item" style="font-weight:bold;"><span>Total:</span><span id="total-amount">${total.toFixed(2)} JD</span></div>
+        `;
+    }
+
+    document.getElementById('order-btn').addEventListener('click', () => {
+        const cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+        if (cart.length === 0) {
+            alert("Cart is empty!");
+            return;
+        }
+
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                video.srcObject = stream;
+                video.style.display = 'block';
+                setTimeout(() => {
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    const context = canvas.getContext('2d');
+                    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                    const imageData = canvas.toDataURL('image/jpeg');
+                    stream.getTracks().forEach(track => track.stop());
+                    video.style.display = 'none';
+
+                    fetch('/verify-face', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ image: imageData })
+                    })
+                        .then(res => res.json())
+                        .then(data => {
+                            alert(data.message);
+                            if (data.match) {
+                                console.log('✅ Identity verified successfully');
+
+                                const pin = prompt("✅ Identity confirmed. Please enter your PIN:", "");
+                                if (pin === null) {
+                                    alert("PIN verification cancelled.");
+                                    return;
+                                }
+
+                                fetch('/verify-pin', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ pin: pin })
+                                })
+                                    .then(res => res.json())
+                                    .then(pinData => {
+                                        if (pinData.valid) {
+                                            console.log('✅ PIN verified successfully');
+
+                                            const deliveryFee = 2.00;
+                                            const discount = 0.00;
+                                            const subtotal = cart.reduce((sum, item) => sum + (parseFloat(item.price) * item.quantity), 0);
+                                            const total = subtotal + deliveryFee - discount;
+                                            const transaction = 'TX' + Math.floor(Math.random() * 1000000);
+                                            const time = new Date().toLocaleTimeString('en-GB');
+
+                                            fetch('/process-payment', {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                body: JSON.stringify({
+                                                    amount: total.toFixed(2),
+                                                    transaction: transaction,
+                                                    time: time,
+                                                    items: cart
+                                                })
+                                            })
+                                                .then(res => res.json())
+                                                .then(paymentData => {
+                                                    if (paymentData.success) {
+                                                        alert("✅ Payment successful! Amount deducted: " + total.toFixed(2) + " JD");
+                                                        localStorage.removeItem('cartItems');
+                                                        window.location.href = `/pay?amount=${total.toFixed(2)}&transaction=${transaction}&time=${encodeURIComponent(time)}`;
+                                                    } else {
+                                                        alert("❌ Payment failed: " + paymentData.message);
+                                                    }
+                                                })
+                                                .catch(err => {
+                                                    console.error("Payment error:", err);
+                                                    alert("An error occurred during payment processing.");
+                                                });
+                                        } else {
+                                            alert("❌ Invalid PIN. Payment cancelled.");
+                                            console.warn('❌ PIN verification failed');
+                                        }
+                                    })
+                                    .catch(err => {
+                                        console.error("PIN verification error:", err);
+                                        alert("An error occurred while verifying PIN.");
+                                    });
+
+                            } else {
+                                console.warn('❌ Face not recognized');
+                                alert("Face recognition failed. Please try again.");
+                            }
+                        })
+                        .catch(err => {
+                            console.error("Request error:", err);
+                            alert("An error occurred while verifying identity.");
+                        });
+                }, 2000);
+            })
+            .catch(err => {
+                alert("Cannot open camera: " + err.message);
+            });
+    });
+</script>
+
+
+
+    
+</body>
+
+</html>

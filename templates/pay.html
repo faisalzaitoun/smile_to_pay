@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Credit Card UI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pay.css') }}">
+
+</head>
+
+<body>
+
+<div class="card-container">
+    <div class="credit-card">
+        <div class="card-header">
+            <div class="bank-name">Fake Bank</div>
+            <div class="card-chip">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="30" viewBox="0 0 40 30">
+                    <rect width="40" height="30" rx="4" fill="#c9a746" />
+                    <rect x="5" y="5" width="30" height="20" rx="2" fill="#e0c16d" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="card-number">1234 5678 9012 3456</div>
+
+        <div class="card-info">
+            <div class="card-holder">
+                <span>Card Holder</span>
+                <p id="username">Al-Faisal Abu Zaitoun</p>
+            </div>
+            <div class="card-expiry">
+                <span>Expires</span>
+                <p>12/27</p>
+            </div>
+        </div>
+
+        <img src="{{ url_for('static', filename='images/my-prof.jpg') }}" alt="Profile" class="profile-img">
+    </div>
+
+    <div class="payment-details">
+        <span id="time">Payment Time: {{ time }}</span>
+        <span id="transaction">Transaction: {{ transaction }}</span>
+        <span id="amount">Amount: {{ amount }} JD</span>
+    </div>
+</div>
+
+
+   <script>
+    let currentBalance = 1250.00;
+
+    function updateCardDisplay(balance) {
+        const balanceElement = document.getElementById("balance");
+        if (balanceElement) {
+            balanceElement.textContent = `${balance.toFixed(2)} JD`;
+        } else {
+            console.warn("Element with ID 'balance' not found.");
+        }
+    }
+
+    function processPayment(amount, transactionId, paymentTime) {
+        if (isNaN(amount) || amount <= 0) {
+            alert("❌ Invalid amount!");
+            return false;
+        }
+
+        if (amount <= currentBalance) {
+            currentBalance -= amount;
+            updateCardDisplay(currentBalance); 
+
+            const timeElement = document.getElementById("time");
+            const transactionElement = document.getElementById("transaction");
+            const amountElement = document.getElementById("amount");
+
+            if (timeElement) {
+                timeElement.textContent = `Payment Time: ${paymentTime || new Date().toLocaleTimeString()}`;
+            }
+            if (transactionElement) {
+                transactionElement.textContent = `Transaction: ${transactionId || 'Payment'}`;
+            }
+            if (amountElement) {
+                amountElement.textContent = `Amount: ${amount.toFixed(2)} JD`;
+            }
+
+            alert(`✅ Payment successful! Remaining balance: ${currentBalance.toFixed(2)} JD`);
+            localStorage.removeItem('cartItems');
+            console.log("Cart cleared after successful payment.");
+            return true; 
+        } else {
+            alert("❌ Insufficient balance!");
+            return false; 
+        }
+    }
+
+    window.onload = function () {
+        updateCardDisplay(currentBalance); 
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const amountStr = urlParams.get('amount');
+        const transactionId = urlParams.get('transaction');
+        const time = urlParams.get('time') ? decodeURIComponent(urlParams.get('time')) : new Date().toLocaleTimeString();
+
+        const amount = parseFloat(amountStr);
+
+        console.log("Received payment details:", { amount, transactionId, time }); // Debug log
+
+        if (!isNaN(amount) && amount > 0 && transactionId) {
+            const success = processPayment(amount, transactionId, time);
+            if (!success) {
+                console.warn("Payment processing failed.");
+            }
+        } else {
+            console.warn("Payment details not received correctly.");
+            const amountElement = document.getElementById("amount");
+            const transactionElement = document.getElementById("transaction");
+            const timeElement = document.getElementById("time");
+
+            if (amountElement) amountElement.textContent = "Amount: Not available";
+            if (transactionElement) transactionElement.textContent = "Transaction: Not available";
+            if (timeElement) timeElement.textContent = "Payment Time: Not available";
+        }
+    };
+
+</script>
+
+
+
+
+
+</body>
+
+</html>

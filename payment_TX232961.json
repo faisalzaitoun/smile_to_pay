@@ -1,0 +1,29 @@
+{
+  "transaction": "TX232961",
+  "amount": 10.5,
+  "time": "22:28:34",
+  "items": [
+    {
+      "title": "Chocolate Donuts",
+      "description": "مغطاة بطبقة غنية من صوص الشوكولاتة الداكنة ومرشوشة بحبيبات ملونة",
+      "image": "/static/images/dount.png",
+      "price": "3.00",
+      "quantity": 1
+    },
+    {
+      "title": "Red Velvet",
+      "description": "مزينة بالفراولة الطازجة والكريمة المخفوقة",
+      "image": "/static/images/super.png",
+      "price": "4.00",
+      "quantity": 1
+    },
+    {
+      "title": "Chocolate Chip Cookies",
+      "description": "مع رقائق الشوكولاتة الذائبة التي تضيف طعمًا غنياً ولذيذاً",
+      "image": "/static/images/cookies.png",
+      "price": "1.50",
+      "quantity": 1
+    }
+  ],
+  "timestamp": "2025-07-26T22:28:34.317817"
+}

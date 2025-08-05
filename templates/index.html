@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sweet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+    <nav>
+        <ul class="items">
+            <li class="item">
+                <a href="#" class="nav-link">الصفحة الرئيسية</a>
+            </li>
+            <li class="item">
+                <a href="#" class="nav-link">المنتجات</a>
+            </li>
+            <li class="item">
+                <a href="#" class="nav-link">العروض</a>
+            </li>
+            <li class="item">
+                <a href="#" class="nav-link">تواصل معنا</a>
+            </li>
+        </ul>
+
+        <div class="shipping">
+            <a href="{{ url_for('index2') }}" class="ship-btn">
+                <img class="ship" src="{{ url_for('static', filename='images/shippingcard.png') }}" alt="Shipping">
+            </a>
+        </div>
+
+
+
+    </nav>
+
+    <section class="sweet">
+        <div class="header">
+            <div class="content">
+                <h1>جعلنا الحلوى أكثر سحرًا!</h4>
+                <p>حلوى تتحدث عن نفسها! جربها الآن واستمتع بأفضل ما لدينا .</p>
+            </div>
+            <div class="img-cake">
+                <img src="{{ url_for('static', filename='images/cake.png') }}" alt="">
+            </div>
+        </div>
+    </section>
+
+
+    <section class="contrlo-menuu">
+        <div class="controller-menu">
+            <ul class="control-menu">
+                <li class="control"><a href="#" data-filter="all">كل المنتجات</a></li>
+                <li class="control"><a href="#" data-filter="cake">الكيك</a></li>
+                <li class="control"><a href="#" data-filter="western">الحلويات الغربية</a></li>
+                <li class="control"><a href="#" data-filter="cookie">البسكويت والكوكيز</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="menu-grid">
+        <div class="menu-item"  data-category="cake">
+            <img src="{{ url_for('static', filename='images/super.png') }}" alt="Cake">
+            <h3>Red Velvet</h3>
+            <p>مزينة بالفراولة الطازجة والكريمة المخفوقة</p>
+            <div class="price-container">
+                <a href="#" class="price-link">
+                    <span class="price">+ JD 4.00</span>
+                </a>
+                <span class="heart-btn"><i class="fa-solid fa-heart"></i></span>
+            </div>
+        </div>
+
+        <div class="menu-item"  data-category="western">
+            <img src="{{ url_for('static', filename='images/dount.png') }}" alt="Cake">
+            <h3>Chocolate Donuts</h3>
+            <p>مغطاة بطبقة غنية من صوص الشوكولاتة الداكنة ومرشوشة بحبيبات ملونة</p>
+            <div class="price-container">
+                <a href="#" class="price-link">
+                    <span class="price">+ JD 3.00</span>
+                </a>
+                <span class="heart-btn"><i class="fa-solid fa-heart"></i></span>
+            </div>
+        </div>
+
+        <div class="menu-item" data-category="cake">
+            <img src="{{ url_for('static', filename='images/cake verychoclate.png') }}" alt="Cake">
+            <h3>Chocolate Brownies</h3>
+            <p>الغنية والمغطاة بطبقة من صوص الشوكولاتة الناعمة</p>
+            <div class="price-container">
+                <a href="#" class="price-link"
+                    onclick="addToCart('Chocolate Brownies', 'الغنية والمغطاة بطبقة من صوص الشوكولاتة الناعمة', 'cake verychoclate.png', '3.50')"></a>
+                    <span class="price">+ JD 3.50</span>
+                </a>
+                <span class="heart-btn"><i class="fa-solid fa-heart"></i></span>
+            </div>
+        </div>
+
+
+
+        <div class="menu-item"  data-category="western">
+            <img src="{{ url_for('static', filename='images/senabon.png') }}" alt="Cake">
+            <h3>Cinnamon Roll</h3>
+            <p>مصنوعة من عجينة طرية ملفوفة بالقرفة والسكر، ومغطاة بصوص كريمي</p>
+            <div class="price-container">
+                <a href="#" class="price-link">
+                    <span class="price">+ JD 2.00</span>
+                </a>
+                <span class="heart-btn"><i class="fa-solid fa-heart"></i></span>
+            </div>
+        </div>
+
+        <div class="menu-item"  data-category="cookie">
+            <img src="{{ url_for('static', filename='images/cookies.png') }}" alt="Cake">
+            <h3>Chocolate Chip Cookies</h3>
+            <p>مع رقائق الشوكولاتة الذائبة التي تضيف طعمًا غنياً ولذيذاً</p>
+            <div class="price-container">
+                <a href="#" class="price-link">
+                    <span class="price">+ JD 1.50</span>
+                </a>
+                <span class="heart-btn"><i class="fa-solid fa-heart"></i></span>
+            </div>
+        </div>
+
+        <div class="menu-item"  data-category="cake">
+            <img src="{{ url_for('static', filename='images/cake turk.png') }}" alt="Cake">
+            <h3>Caramel Cake</h3>
+            <p>مغطى بطبقة غنية من صوص الكراميل اللماع مع زخرفة أنيقة من السكر أو الشوكولاتة البيضاء</p>
+            <div class="price-container">
+                <a href="#" class="price-link">
+                    <span class="price">+ JD 5.00</span>
+                </a>
+                <span class="heart-btn"><i class="fa-solid fa-heart"></i></span>
+            </div>
+        </div>
+
+        <div class="menu-item"  data-category="cake">
+            <img src="{{ url_for('static', filename='images/triple cake.png') }}" alt="Cake">
+            <h3>Mocha Cake</h3>
+            <p>مصنوعة من عجينة طرية ملفوفة بالقرفة والسكر، ومغطاة بصوص كريمي</p>
+            <div class="price-container">
+                <a href="#" class="price-link">
+                    <span class="price">+ JD 8.00</span>
+                </a>
+                <span class="heart-btn"><i class="fa-solid fa-heart"></i></span>
+            </div>
+        </div>
+
+        <div class="menu-item"  data-category="cake">
+            <img src="{{ url_for('static', filename='images/cake1.png') }}" alt="Cake">
+            <h3>Triple Chocolate Mousse Cake</h3>
+            <p>مزينة بلفائف من الشوكولاتة الداكنة في الأعلى</p>
+            <div class="price-container">
+                <a href="#" class="price-link">
+                    <span class="price">+ JD 7.00</span>
+                </a>
+                <span class="heart-btn"><i class="fa-solid fa-heart"></i></span>
+            </div>
+        </div>
+
+        <div class="menu-item"  data-category="western">
+            <img src="{{ url_for('static', filename='images/straprycake.png') }}" alt="Cake">
+            <h3>Strawberry Glazed Donut</h3>
+            <p>مزينة بطبقة من كريمة الفراولة الوردية,مع حبات فراولة طازجة</p>
+            <div class="price-container">
+                <a href="#" class="price-link">
+                    <span class="price">+ JD 3.00</span>
+                </a>
+                <span class="heart-btn"><i class="fa-solid fa-heart"></i></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-offer">
+        <h1>العروض</h1>
+    </div>
+
+    <section class="container-offer">
+        <div class="offer">
+            <div class="content-text">
+                <h1>عرض خاص على كيكة الشوكولاتة<br> الفاخرة! 🍫</h1>
+                <p>اشترِ واحدة واحصل على <span>خصم 20% على الثانية</span></p>
+            </div>
+            <div class="img-offer">
+                <img src="{{ url_for('static', filename='images/big cake.png') }}" alt="Cake">
+            </div>
+        </div>
+    </section>
+
+    <div class="buton">
+        <a href="#" class="price-link"><span class="price">اطلب الان</span></a>
+    </div>
+
+    <section class="map-container">
+
+        <div class="content-map">
+            <div class="form-section">
+                <label for="name">الإسم</label>
+                <input type="text" id="name" required>
+
+                <label for="email">الإيميل</label>
+                <input type="email" id="email" required>
+
+                <label for="phone">رقم الهاتف</label>
+                <input type="text" id="phone" required>
+
+                <label for="name">العنوان</label>
+                <input type="text" id="name" required>
+
+                <div class="btn">
+                    <button class="confirm-btn">تأكيد</button>
+                </div>
+            </div>
+
+            <div class="map">
+                <div class="head">
+                    <h4>حدد الموقع يدويا</h4>
+                </div>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d433871.3814535201!2d36.27728721955574!3d31.83533536048336!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151b5fb85d7981af%3A0x631c30c0f8dc65e8!2z2LnZhdmR2KfZhg!5e0!3m2!1sar!2sjo!4v1743079664760!5m2!1sar!2sjo"
+                    width="600" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>قائمة المنتجات</h3>
+                <ul>
+                    <li><a href="#">الطلب</a></li>
+                    <li><a href="#">الإرجاع والاستبدال</a></li>
+                    <li><a href="#">قائمة الحلويات</a></li>
+                    <li><a href="#">المدونة</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>الخدمات</h3>
+                <ul>
+                    <li><a href="#">الدعم</a></li>
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>عن المحل</h3>
+                <ul>
+                    <li><a href="#">من نحن</a></li>
+                    <li><a href="#">المدونة</a></li>
+                    <li><a href="#">آراء العملاء</a></li>
+                    <li><a href="#">الفعاليات</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>تواصل معنا</h3>
+                <div class="contact-info">
+                    <p>0789494546</p>
+                    <p>alfaisalwork@gmail.com</p>
+                </div>
+            </div>
+        </div>
+
+        <!---->
+        <div class="img-back">
+            <img src="{{ url_for('static', filename='images/footer.png') }}" alt="Cake">
+        </div>
+
+
+    </footer>
+
+    <button id="scrollToTopBtn" title="العودة للأعلى">
+        <img src="{{ url_for('static', filename='images/fiivebut.png') }}" alt="أعلى" width="60px" height="60px">
+    </button>
+
+
+<script>
+    document.querySelectorAll('.price-link').forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const item = this.closest('.menu-item');
+            const image = item.querySelector('img').getAttribute('src');
+            const title = item.querySelector('h3').innerText;
+            const description = item.querySelector('p').innerText;
+            const price = this.querySelector('.price').innerText.replace('+ JD ', '') || '0.00';
+
+            const product = {
+                title,
+                description,
+                image,
+                price,
+                quantity: 1
+            };
+
+            const cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+            const existingItem = cart.find(item => item.title === title);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push(product);
+            }
+
+            localStorage.setItem('cartItems', JSON.stringify(cart));
+
+            alert("The item has been successfully added to the cart!");
+        });
+    });
+</script>
+
+
+
+
+<script src="{{ url_for('static', filename='index.js') }}"></script>
+
+</body>
+
+</html>
